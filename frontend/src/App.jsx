@@ -5,7 +5,7 @@ import {
   ShieldCheck, Sparkles, Trash2, UploadCloud, UserRound, Video, X, Menu
 } from 'lucide-react'
 
-const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '')
+const API = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')
 const apiOrigin = API.replace(/\/api$/, '')
 const asset = value => value?.startsWith('http') ? value : `${apiOrigin}${value || ''}`
 
@@ -230,3 +230,4 @@ export default function App() {
     {showAuth && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowAuth(false) }}><section className="auth-modal glass"><button className="modal-close" onClick={() => setShowAuth(false)} aria-label="Close"><X size={18}/></button><div className="auth-emblem"><School size={25}/></div><span className="eyebrow">WELCOME TO MISSING SCHOOL</span><h2>{authMode === 'login' ? 'Good to see you again.' : 'Come join the community.'}</h2><p>{authMode === 'login' ? 'Sign in and catch up with everyone.' : 'Create your free account and share your story.'}</p><form onSubmit={authenticate} className="auth-form">{authMode === 'register' && <label><span>Full name</span><input autoComplete="name" placeholder="Your name" value={auth.name} onChange={e => setAuth({ ...auth, name: e.target.value })} required maxLength={100}/></label>}<label><span>Email address</span><input type="email" autoComplete="email" placeholder="you@example.com" value={auth.email} onChange={e => setAuth({ ...auth, email: e.target.value })} required/></label><label><span>Password</span><input type="password" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} value={auth.password} onChange={e => setAuth({ ...auth, password: e.target.value })} required/></label><button className="button-primary auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'login' ? 'Sign in' : 'Create account'} <ChevronRight size={17}/></button></form><div className="auth-switch">{authMode === 'login' ? 'New to the community?' : 'Already have an account?'} <button onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login'); setError('') }}>{authMode === 'login' ? 'Create an account' : 'Sign in'}</button></div></section></div>}
   </div>
 }
+

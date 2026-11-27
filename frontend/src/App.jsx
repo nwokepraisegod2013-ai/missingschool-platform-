@@ -84,7 +84,7 @@ export default function App() {
       localStorage.setItem('token', data.token)
       setAuth({ name: '', email: '', password: '' })
       setShowAuth(false)
-      setNotice(authMode === 'register' ? 'Your account is ready. Welcome to MissingSchool!' : 'You are now signed in.')
+      setNotice(authMode === 'register' ? 'Your account is ready. Welcome to MISSING SCHOOL GROUP!' : 'You are now signed in.')
       await loadPosts(data.token)
     } catch (err) { setError(err.message) }
     finally { setBusy(false) }
@@ -154,7 +154,7 @@ export default function App() {
   async function share(post) {
     const url = `${window.location.origin}/#post-${post.id}`
     try {
-      if (navigator.share) await navigator.share({ title: 'MissingSchool community', text: post.body || 'See this community post', url })
+      if (navigator.share) await navigator.share({ title: 'MISSING SCHOOL GROUP community', text: post.body || 'See this community post', url })
       else { await navigator.clipboard.writeText(url); setNotice('Post link copied to clipboard.') }
     } catch (err) { if (err.name !== 'AbortError') setError('Unable to share this post from this browser.') }
   }
@@ -165,8 +165,8 @@ export default function App() {
   return <div className="app-shell">
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar glass">
-      <button className="brand" onClick={() => navigate('feed')} aria-label="MissingSchool home">
-        <span className="brand-mark"><School size={22}/></span><span className="brand-copy"><strong>MissingSchool</strong><small>CONNECT · SHARE · BELONG</small></span>
+      <button className="brand" onClick={() => navigate('feed')} aria-label="MISSING SCHOOL GROUP home">
+        <span className="brand-mark"><School size={22}/></span><span className="brand-copy"><strong>MISSING SCHOOL GROUP</strong><small>CONNECT · SHARE · BELONG</small></span>
       </button>
       <button className="mobile-menu" onClick={() => setMobileMenu(v => !v)} aria-label="Toggle navigation"><Menu/></button>
       <nav className={mobileMenu ? 'main-nav open' : 'main-nav'}>
@@ -181,7 +181,7 @@ export default function App() {
 
     <main className="main-content">
       <section className="hero glass">
-        <div className="hero-copy"><span className="eyebrow"><Sparkles size={14}/> THE MISSING SCHOOL COMMUNITY</span><h1>Good things happen<br/><span>when we connect.</span></h1><p>A bright place to share your stories, celebrate moments and stay in the loop with everyone.</p><div className="hero-buttons"><button className="button-primary" onClick={() => user ? navigate('upload') : setShowAuth(true)}><Plus size={17}/> Share something</button><button className="button-soft" onClick={() => navigate('announcements')}>Explore updates <ChevronRight size={16}/></button></div></div>
+        <div className="hero-copy"><span className="eyebrow"><Sparkles size={14}/> MISSING SCHOOL GROUP</span><h1>Good things happen<br/><span>when we connect.</span></h1><p>A bright place to share your stories, celebrate moments and stay in the loop with everyone.</p><div className="hero-buttons"><button className="button-primary" onClick={() => user ? navigate('upload') : setShowAuth(true)}><Plus size={17}/> Share something</button><button className="button-soft" onClick={() => navigate('announcements')}>Explore updates <ChevronRight size={16}/></button></div></div>
         <div className="hero-art"><div className="art-orbit orbit-a"/><div className="art-orbit orbit-b"/><div className="art-card"><School size={48}/><span>One community.<br/>Many stories.</span></div><span className="float-bubble bubble-heart"><Heart size={19} fill="currentColor"/></span><span className="float-bubble bubble-chat"><MessageCircle size={19}/></span><span className="float-star"><Sparkles size={22}/></span></div>
         <div className="hero-glow"/>
       </section>
@@ -225,9 +225,9 @@ export default function App() {
       </div>
     </main>
 
-    <footer className="footer"><div className="footer-brand"><School size={18}/> MissingSchool</div><span>Made for community, connection and belonging.</span><span>© {new Date().getFullYear()} MissingSchool</span></footer>
+    <footer className="footer"><div className="footer-brand"><School size={18}/> MISSING SCHOOL GROUP</div><span>Made for community, connection and belonging.</span><span>© {new Date().getFullYear()} MISSING SCHOOL GROUP</span></footer>
 
-    {showAuth && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowAuth(false) }}><section className="auth-modal glass"><button className="modal-close" onClick={() => setShowAuth(false)} aria-label="Close"><X size={18}/></button><div className="auth-emblem"><School size={25}/></div><span className="eyebrow">WELCOME TO MISSING SCHOOL</span><h2>{authMode === 'login' ? 'Good to see you again.' : 'Come join the community.'}</h2><p>{authMode === 'login' ? 'Sign in and catch up with everyone.' : 'Create your free account and share your story.'}</p><form onSubmit={authenticate} className="auth-form">{authMode === 'register' && <label><span>Full name</span><input autoComplete="name" placeholder="Your name" value={auth.name} onChange={e => setAuth({ ...auth, name: e.target.value })} required maxLength={100}/></label>}<label><span>Email address</span><input type="email" autoComplete="email" placeholder="you@example.com" value={auth.email} onChange={e => setAuth({ ...auth, email: e.target.value })} required/></label><label><span>Password</span><input type="password" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} value={auth.password} onChange={e => setAuth({ ...auth, password: e.target.value })} required/></label><button className="button-primary auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'login' ? 'Sign in' : 'Create account'} <ChevronRight size={17}/></button></form><div className="auth-switch">{authMode === 'login' ? 'New to the community?' : 'Already have an account?'} <button onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login'); setError('') }}>{authMode === 'login' ? 'Create an account' : 'Sign in'}</button></div></section></div>}
+    {showAuth && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowAuth(false) }}><section className="auth-modal glass"><button className="modal-close" onClick={() => setShowAuth(false)} aria-label="Close"><X size={18}/></button><div className="auth-emblem"><School size={25}/></div><span className="eyebrow">WELCOME TO MISSING SCHOOL GROUP</span><h2>{authMode === 'login' ? 'Good to see you again.' : 'Come join the community.'}</h2><p>{authMode === 'login' ? 'Sign in and catch up with everyone.' : 'Create your free account and share your story.'}</p><form onSubmit={authenticate} className="auth-form">{authMode === 'register' && <label><span>Full name</span><input autoComplete="name" placeholder="Your name" value={auth.name} onChange={e => setAuth({ ...auth, name: e.target.value })} required maxLength={100}/></label>}<label><span>Email address</span><input type="email" autoComplete="email" placeholder="you@example.com" value={auth.email} onChange={e => setAuth({ ...auth, email: e.target.value })} required/></label><label><span>Password</span><input type="password" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} placeholder="At least 8 characters" minLength={8} value={auth.password} onChange={e => setAuth({ ...auth, password: e.target.value })} required/></label><button className="button-primary auth-submit" disabled={busy}>{busy ? 'Please wait…' : authMode === 'login' ? 'Sign in' : 'Create account'} <ChevronRight size={17}/></button></form><div className="auth-switch">{authMode === 'login' ? 'New to the community?' : 'Already have an account?'} <button onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login'); setError('') }}>{authMode === 'login' ? 'Create an account' : 'Sign in'}</button></div></section></div>}
   </div>
 }
 

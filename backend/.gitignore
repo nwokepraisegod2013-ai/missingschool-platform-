@@ -2,3 +2,7 @@
 /.env
 /storage/*.key
 /public/storage
+
+/.env.migrate
+/composer.lock.backup
+/bootstrap/cache/*.php
